@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anchieta RA - Localizador de prédios</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <video id="camera" autoplay playsinline muted></video>
+    <canvas id="ar"></canvas>
+    <section id="hud" aria-live="polite">
+      <div class="brand">ANCHIETA <span>RA</span></div>
+      <div id="message">Toque em INICIAR para abrir a câmera e o GPS.</div>
+      <div id="nearest">Pontos configurados: 0/5</div>
+    </section>
+    <button id="start" class="primary">INICIAR RA</button>
+    <button id="open-config" class="icon-button" aria-label="Configurar locais">⚙</button>
+    <dialog id="config">
+      <form method="dialog">
+        <header><strong>Calibrar pontos do campus</strong><button value="cancel" aria-label="Fechar">×</button></header>
+        <p>Em cada prédio, fique na entrada principal e grave a posição. Os pontos devem ficar separados por pelo menos 50 m.</p>
+        <div id="locations"></div>
+        <button type="button" id="export" class="secondary">Exportar configuração</button>
+        <button value="cancel" class="primary">Concluir</button>
+      </form>
+    </dialog>
+  </main>
+
+  <script type="importmap">
+  {"imports":{"three":"https://unpkg.com/three@0.161.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.161.0/examples/jsm/"}}
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
